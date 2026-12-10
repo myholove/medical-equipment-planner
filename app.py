@@ -1,4 +1,4 @@
-"""Запуск приложения текущего этапа: streamlit run app.py."""
+"""Запуск ЛР3: streamlit run app.py."""
 from pathlib import Path
 import runpy
-runpy.run_path(str(Path(__file__).with_name("app_lr2.py")), run_name="__main__")
+runpy.run_path(str(Path(__file__).with_name('app_lr3.py')), run_name='__main__')
