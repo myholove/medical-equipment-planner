@@ -8,6 +8,8 @@ import streamlit as st
 from validation import FIELDS, InputError, export_csv
 from planning import EquipmentPlanner
 import inspect
+import subprocess
+from pathlib import Path
 from models import Need, PlanResult
 from file_io import canonical_rows, export_xlsx, read_table_csv, read_xlsx, read_scenario, scenario_bytes
 
@@ -131,7 +133,15 @@ with structure_tab:
     st.code(inspect.getsource(Need),language='python')
     st.subheader('Сервис формирования плана')
     st.code(inspect.getsource(EquipmentPlanner),language='python')
-    st.caption('Git хранит версии проекта. Публикация на GitHub в текущей поставке ещё не выполнена.')
+    st.subheader('Локальная история Git')
+    try:
+        history = subprocess.run(['git', 'log', '-4', '--format=%h %s'],
+                                 cwd=Path(__file__).parent, capture_output=True,
+                                 text=True, encoding='utf-8', timeout=3, check=True)
+        st.code(history.stdout, language='text')
+    except (OSError, subprocess.SubprocessError):
+        st.info('История доступна после восстановления репозитория из project.bundle.')
+    st.caption('Публикация на GitHub в текущей поставке ещё не выполнена.')
 with about_tab:
     st.header('Тема ВКР')
     st.write('Разработка системы поддержки принятия решений при планировании оснащения медицинской организации оборудованием')
