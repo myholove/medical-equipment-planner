@@ -10,7 +10,7 @@ from decimal import Decimal
 from zipfile import ZipFile, BadZipFile
 from openpyxl import Workbook, load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
-from planner import FIELDS, InputError, integer, money, normalize
+from validation import FIELDS, InputError, integer, money, normalize
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 10000
